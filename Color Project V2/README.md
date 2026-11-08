@@ -1,336 +1,142 @@
-\# CSCI-ColorVisionProject
+*CSCI-ColorVisionProject*
 
+> Description
 
+>>Version 2.0
 
-Project code files:
+This is an updated version of my Color Vision Project where program asks the user for their name and two colors that they may have trouble telling apart.
+The user can choose a color by entering the number or the HEX code. For example, 1 or #FF0000 will both choose Red.
+After two colors are picked, the program gives the user a result and a suggestion that could make the colors easier to tell apart. 
 
-\- `main.cpp`
+> Getting Started
 
-\- `CSCI111-ProjectV.2.cpp`
+  >>Version 1.0
 
+The first version was a simple Color Vision Assessment. It asked the user for their name and two colors they had trouble telling apart. The program compared the colors and gave the user a result.
 
+Version 1 also checked for invalid number choices and allowed the user to repeat the assessment.
 
-\## Description
+  >>Version 2.0 Updates
 
+For Version 2, I added more features to the original program.
+The user can now enter a color number or its HEX code, there now added vectors to store the color names, HEX codes, and test history. I also added an array that counts how many times each color is selected.
+I added functions to separate the program into smaller parts. Some functions display the colors, check the user's choices, give suggestions, save results, and ask if the user wants to repeat the program.
+I also added file input and output. The program saves the user's results to a file and can read the saved results later.
+I changed the repeat variable from an integer to a bool and changed the main loop to a do-while loop. This made the repeat section work better than it did in Version 1.
 
+> C++ Functions Used
 
-\*\*Version 2.0\*\*
+The program uses variables to store the user's name, color choices, results, and other information.
+I use cin and cout for input and output, if (else if, and else) statements to check the colors selected by the user and loops to go through vectors and arrays (While loops are used to check for invalid answers, and do-while loop is used to repeat the program).
+The program now also includes the use of vectors to store the colors, HEX codes, and test history, as well as an array called colorCounters keeps track of how many times each color is selected.
 
+ >>Functions
 
-
-This program is an updated version of my Color Vision Project. It asks the user for their name and two colors that they may have trouble telling apart.
-
-
-
-The user can choose a color by entering its number or HEX code. For example, `1` and `#FF0000` both select Red.
-
-
-
-After choosing two colors, the program gives a result and a suggestion for making the colors easier to tell apart. Some suggestions include using different colors, stronger contrast, labels, or patterns.
-
-
-
-This program is only for educational purposes and is not a medical diagnosis.
-
-
-
-\## What I Added in Version 2
-
-
-
-For Version 2, I added:
-
-
-
-\- HEX codes for the colors.
-
-\- Vectors to store colors, HEX codes, and test history.
-
-\- An array to count how many times each color is picked.
-
-\- Functions to make the program easier to organize.
-
-\- File input and output to save the results.
-
-\- A `do-while` loop to repeat the program.
-
-\- A `bool` to decide if the program should repeat.
-
-\- Color suggestions to make combinations easier to identify.
-
-\- Input checking for the user's choices.
-
-\- Two C++ files instead of putting everything into one file.
-
-
-
-\## C++ Fundamentals
-
-
-
-This program uses variables to store the user's name, color choices, and results.
-
-
-
-It uses `cin` to get information from the user and `cout` to display information.
-
-
-
-The program uses `if`, `else if`, and `else` to check which colors the user picked.
-
-
-
-It also uses `for`, `while`, and `do-while` loops. The loops are used to display colors, check user input, and repeat the program.
-
-
-
-\## Arrays and Vectors
-
-
-
-A vector is used to store the color names:
-
-
-
-```cpp
-
-vector<string> colors = {
-
-&#x20;   "Red",
-
-&#x20;   "Green",
-
-&#x20;   "Brown",
-
-&#x20;   "Blue",
-
-&#x20;   "Purple",
-
-&#x20;   "Yellow"
-
-};
-
-```
-
-
-
-Another vector stores the HEX codes and another stores the user's test history.
-
-
-
-An array called `colorCounters` keeps track of how many times each color is selected.
-
-
-
-The program also uses vector functions such as `push\_back()`, `pop\_back()`, `back()`, `empty()`, and `size()`.
-
-
-
-\## Functions
-
-
-
-I used functions to separate the program into smaller parts.
-
-
+I used functions to make the program easier to organize.
 
 Some of the functions are:
 
+- showColorMenu() // displays the colors and HEX codes.
+- analyzeColors() // checks the colors the user picked.
+- giveDesignTip() // gives the user a color suggestion.
+- displayHistory() // displays previous tests.
+- updateCounter() // counts how many times a color is picked.
+- saveReport() // saves the results.
+- readPreviousReports() // reads saved results.
+- runAgain() // checks if the user wants to repeat the program.
 
+The program uses pass-by-value and pass-by-reference. Pass-by-reference is used when a function needs to work with the original vector.
+I also use const when a function only needs to read a vector and does not need to change it.
+The functions use different return types including void, string, int, and bool.
 
-\- `showColorMenu()` displays the colors and HEX codes.
+ >>File Input and Output
 
-\- `analyzeColors()` checks the colors the user picked.
+The program uses fstream for file input and output.
+ofstream is used to save the user's results to colorReports.txt.
+ifstream is used to read the saved results.
+The program also checks if the file opened correctly with is_open() and closes the file with close() when it is finished.
 
-\- `giveDesignTip()` gives the user a color suggestion.
 
-\- `displayHistory()` displays previous tests.
+>Running the Program
 
-\- `updateCounter()` counts how many times a color is picked.
+Version 2 uses two C++ files:
 
-\- `saveReport()` saves the results.
+- main.cpp
+- CSCI111-ProjectV.2.cpp
 
-\- `readPreviousReports()` reads saved results.
+Both files need to be compiled together.
 
-\- `runAgain()` checks if the user wants to repeat the program.
+[ g++ --std=c++11 main.cpp CSCI111-ProjectV.2.cpp -o cvp
+./cvp ]
 
+>Example Program Run
 
+Here is a simple example of the program running:
 
-The program uses both pass-by-value and pass-by-reference.
-
-
-
-An example of pass-by-value is:
-
-
-
-```cpp
-
-string giveDesignTip(int firstColor, int secondColor);
-
-```
-
-
-
-An example of pass-by-reference is:
-
-
-
-```cpp
-
-void addToHistory(vector<string>\& history, string combination);
-
-```
-
-
-
-The `\&` lets the function work with the original vector instead of making another copy.
-
-
-
-I also use `const` when a function only needs to read a vector and should not change it.
-
-
-
-The functions have different return types including `void`, `string`, `int`, and `bool`.
-
-
-
-\## File Input and Output
-
-
-
-The program uses `fstream` to save and read results.
-
-
-
-`ofstream` saves the user's results to `colorReports.txt`.
-
-
-
-The program uses `.is\_open()` to make sure the file opened and `.close()` when it is finished with the file.
-
-
-
-`ifstream` is used to read the saved results.
-
-
-
-\## Developer
-
-
-
-Carlos Martinez Albino
-
-
-
-\## Compiling the Program
-
-
-
-Version 2 has two C++ files, so they need to be compiled together.
-
-
-
-```text
-
-g++ --std=c++11 main.cpp CSCI111-ProjectV.2.cpp -o cvp
-
-./cvp
-
-```
-
-
-
-\## Example
-
-
-
-Here is a short example:
-
-
-
-```text
-
+-----------------------------------------------------
 Color Accessibility Helper
-
-
+This program tests color combinations and gives
+suggestions for making colors easier to identify.
 
 Enter your first name: Carlos
-
-
 
 Hello Carlos!
 
 Choose a color that may be hard to identify.
 
-
-
-1\. Red - #FF0000
-
-2\. Green - #008000
-
-3\. Brown - #964B00
-
-4\. Blue - #0000FF
-
-5\. Purple - #800080
-
-6\. Yellow - #FFFF00
-
-7\. None
-
-
+1. Red - #FF0000
+2. Green - #008000
+3. Brown - #964B00
+4. Blue - #0000FF
+5. Purple - #800080
+6. Yellow - #FFFF00
+7. None
 
 Enter the number or HEX code: 1
 
-
-
 Choose a second color.
+You can choose the same color again.
 
-
+1. Red - #FF0000
+2. Green - #008000
+3. Brown - #964B00
+4. Blue - #0000FF
+5. Purple - #800080
+6. Yellow - #FFFF00
 
 Enter the number or HEX code: #008000
 
-
-
 Color Accessibility Report
-
 Name: Carlos
-
 Result: Red and Green may be difficult to tell apart.
-
 Suggestion: Try Blue and Orange instead of only Red and Green.
-
-
 
 Tests completed: 1
 
+Color counters:
+Red: 1
+Green: 1
+Brown: 0
+Blue: 0
+Purple: 0
+Yellow: 0
 
+Test history:
+1. Red (#FF0000) + Green (#008000)
+
+This is an educational program and is not a medical diagnosis.
+Your report was saved.
 
 Would you like to test another combination?
-
-1\. Yes
-
-2\. No
-
+1. Yes
+2. No
 Choice: 2
 
-
-
 Thank you for using the program!
+---------------------------------------------------------------------
 
-```
+>Goal of Version 2
 
-
-
-\## Purpose of Version 2
-
-
-
-The goal of Version 2 was to improve my first project and make it more useful. Version 1 mainly told the user which colors they may have trouble telling apart. Version 2 also gives suggestions that can help make color combinations easier to understand.
-
-
-
-I also used newer C++ topics that I learned, such as functions, vectors, arrays, loops, and file input and output.
-
+My goal for Version 2 was to improve my first project and use more of the C++ topics we've gone over.
+Version 1 mainly told the user which colors they may have trouble telling apart. Version 2 does the same thing, but with a color counter and test history log saved, as well as a small suggestion table based on the results.
+I also wanted to practice using functions, vectors, arrays, loops, and file input and output in a larger program.
